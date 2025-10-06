@@ -1,11 +1,5 @@
-import { Image } from 'expo-image';
-import { Platform, View, Text, Button, StyleSheet } from 'react-native';
 import { useRouter } from 'expo-router';
-import { HelloWave } from '@/components/hello-wave';
-import ParallaxScrollView from '@/components/parallax-scroll-view';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Link } from 'expo-router';
+import { Button, StyleSheet, Text, View } from 'react-native';
 
 export default function HomeScreen() {
 
@@ -13,7 +7,7 @@ export default function HomeScreen() {
 
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>Bienvenue dans l'app des concerts 🎵</Text>
+      <Text style={styles.title}>Hello dans les concerts 🎵</Text>
       <Button title="Démarrer" onPress={() => router.push('/(tabs)/FormScreen')} />
     </View>
   )

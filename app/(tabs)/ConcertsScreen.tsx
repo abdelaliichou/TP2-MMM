@@ -1,7 +1,7 @@
 import React from 'react';
-import { FlatList, View, Text, StyleSheet, SafeAreaView, Platform } from 'react-native';
-import concertsData from '../../datasource/concerts.json';
+import { FlatList, SafeAreaView, StyleSheet, Text, View } from 'react-native';
 import ConcertItem from '../../components/concert_item';
+import concertsData from '../../datasource/concerts.json';
 
 export default function ConcertsScreen() {
   return (
@@ -28,13 +28,14 @@ const styles = StyleSheet.create({
   },
   container: {
     flex: 1,
-    paddingHorizontal: 16,
     paddingTop: 16,
   },
   title: {
     fontSize: 20,
     fontWeight: 'bold',
     marginBottom: 12,
+    marginTop: 40,
+    marginLeft: 20,
   },
   listContent: {
     paddingBottom: 32, // padding at bottom so last card is fully visible

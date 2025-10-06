@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Image, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Image, Platform, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
 export default function ConcertItem({ concert }) {
   const [favorite, setFavorite] = useState(concert.favorite);
@@ -49,7 +49,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#fff',
     borderRadius: 15,
     marginVertical: 10,
-    marginHorizontal: 0, // no horizontal margin to preserve radius fully
+    marginHorizontal: 15, // no horizontal margin to preserve radius fully
     overflow: 'hidden', // ensures radius applied to image & container
     ...Platform.select({
       ios: {
