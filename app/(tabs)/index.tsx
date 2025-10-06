@@ -1,6 +1,6 @@
 import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
-
+import { Platform, View, Text, Button, StyleSheet } from 'react-native';
+import { useRouter } from 'expo-router';
 import { HelloWave } from '@/components/hello-wave';
 import ParallaxScrollView from '@/components/parallax-scroll-view';
 import { ThemedText } from '@/components/themed-text';
@@ -8,7 +8,16 @@ import { ThemedView } from '@/components/themed-view';
 import { Link } from 'expo-router';
 
 export default function HomeScreen() {
+
+  const router = useRouter();
+
   return (
+    <View style={styles.container}>
+      <Text style={styles.title}>Bienvenue dans l'app des concerts 🎵</Text>
+      <Button title="Démarrer" onPress={() => router.push('/(tabs)/FormScreen')} />
+    </View>
+  )
+    /*
     <ParallaxScrollView
       headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
       headerImage={
@@ -74,12 +83,23 @@ export default function HomeScreen() {
           <ThemedText type="defaultSemiBold">app-example</ThemedText>.
         </ThemedText>
       </ThemedView>
-    </ParallaxScrollView>
-  );
+    </ParallaxScrollView>  
+  */
 }
 
 const styles = StyleSheet.create({
-  titleContainer: {
+    container: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    backgroundColor: '#fff',
+  },
+  title: {
+    fontSize: 22,
+    fontWeight: 'bold',
+    marginBottom: 20,
+  },
+    titleContainer: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 8,
@@ -94,5 +114,5 @@ const styles = StyleSheet.create({
     bottom: 0,
     left: 0,
     position: 'absolute',
-  },
+  }
 });
